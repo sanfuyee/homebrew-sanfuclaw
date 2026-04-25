@@ -1,19 +1,19 @@
 class Sanfuclaw < Formula
   desc "Local-first personal AI agent for terminal, web, and chat platforms"
   homepage "https://github.com/sanfuyee/sanfuclaw"
-  version "0.3.0"
+  version "0.3.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/sanfuyee/sanfuclaw/releases/download/v0.3.0/sanfuclaw-macos-arm64"
-      sha256 "b78daebc35f0b29b26aabc7298e22083e74a5e8eaacf4430621ff3142e83490c"
+      url "https://github.com/sanfuyee/sanfuclaw/releases/download/v0.3.1/sanfuclaw-macos-arm64"
+      sha256 "0724e9df904d633884e854f6d470c5bf86c510c67e800a13e340699096ad8fe0"
     end
   end
 
   on_linux do
-    url "https://github.com/sanfuyee/sanfuclaw/releases/download/v0.3.0/sanfuclaw-linux-x86_64"
-    sha256 "bc8c732e00dae5a98b54648d2962f01bc0c56fdaa7e099ad2fc283c811f3b61e"
+    url "https://github.com/sanfuyee/sanfuclaw/releases/download/v0.3.1/sanfuclaw-linux-x86_64"
+    sha256 "e7c661cbdc4db71685568430d735e1a762a4bd96b7e50ea1823ad32d046a7b82"
   end
 
   def install
