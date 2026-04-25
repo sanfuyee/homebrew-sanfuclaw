@@ -1,19 +1,19 @@
 class Sanfuclaw < Formula
   desc "Local-first personal AI agent for terminal, web, and chat platforms"
   homepage "https://github.com/sanfuyee/sanfuclaw"
-  version "0.3.0-rc2"
+  version "0.3.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/sanfuyee/sanfuclaw/releases/download/v0.3.0-rc2/sanfuclaw-macos-arm64"
-      sha256 "49ccbb44f1513a8a3a58b260d38c4b0d46bdbd069b3243676d35062c14737bf8"
+      url "https://github.com/sanfuyee/sanfuclaw/releases/download/v0.3.0/sanfuclaw-macos-arm64"
+      sha256 "b78daebc35f0b29b26aabc7298e22083e74a5e8eaacf4430621ff3142e83490c"
     end
   end
 
   on_linux do
-    url "https://github.com/sanfuyee/sanfuclaw/releases/download/v0.3.0-rc2/sanfuclaw-linux-x86_64"
-    sha256 "69ac177b080e154865ecdfdec29dce2d23b1916e8725a8313d18160bb1859b83"
+    url "https://github.com/sanfuyee/sanfuclaw/releases/download/v0.3.0/sanfuclaw-linux-x86_64"
+    sha256 "bc8c732e00dae5a98b54648d2962f01bc0c56fdaa7e099ad2fc283c811f3b61e"
   end
 
   def install
@@ -37,9 +37,8 @@ class Sanfuclaw < Formula
   end
 
   test do
-    # Loose match: the binary's reported version may lag the formula's
-    # `version` until __version__ in __init__.py / pyproject.toml is
-    # bumped in lockstep with the git tag. We just verify it runs.
-    assert_match(/sanfuclaw v\d/, shell_output("#{bin}/sanfuclaw version"))
+    # __version__ is now sourced from pyproject.toml via importlib.metadata,
+    # so the binary's self-reported version matches `version` exactly.
+    assert_match "sanfuclaw v#{version}", shell_output("#{bin}/sanfuclaw version")
   end
 end
